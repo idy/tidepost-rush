@@ -1,5 +1,7 @@
 # Tidepost Rush · 潮汐快递
 
+[Gizlet Store](https://gizlet.io/idy/tidepost-rush) · [Play online](https://gizlet.io/play/gizlet.io/idy/tidepost-rush) · [Builds](https://github.com/idy/tidepost-rush/actions/workflows/hosted-ci.yml)
+
 Recover the stolen letters with Pip, a mechanical sea otter, in a single-player 3D arcade FPS. Each few-minute delivery crosses three coastal arenas and ends with a duel against the Crown Squid. Chain hits, dodge with a surf dash and reflect incoming fire with a tide pulse. Choose a delivery perk between routes. The first release targets Gizlet OS handhelds and the Gizlet browser player, with English and Simplified Chinese.
 
 ## Build
@@ -14,7 +16,11 @@ Use Rust 1.88 or newer, Cargo, CMake, Clang, pkg-config, Python 3.11+ and raylib
 
 `src/main.rs` owns the game loop. `src/game.rs` simulates the ten waves, checkpoints and the boss. `src/mesh.rs`, `src/cast.rs` and `src/port.rs` build static geometry. `src/draw.rs` runs the cel shading pass, then `src/ui.rs` draws the bilingual HUD at native resolution. `src/audio.rs` streams the score. `python3 tools/score.py` regenerates the audio using FFmpeg. The shipped audio is ready to play without those tools.
 
-`gizlet.toml` defines the listing and packages. Use the local Gizlet hosted publishing workflow and verify the exact build before promotion. The GitHub repository is private source backup.
+## Release workflow
+
+GitHub Actions runs the Rust tests, builds the ARM64 and browser packages, and checks standalone and embedded browser play. Pull requests and manual runs only test and package. A push to `main` also uploads the verified pair to the [existing Store listing](https://gizlet.io/idy/tidepost-rush) using GitHub OIDC. No publishing key is stored in this repository.
+
+Gizlet assigns the next development build number to the base version in `gizlet.toml`. The publisher promotes a specific ready build to stable in the Gizlet publish console after checking both targets. The hosted workflow cannot move the stable pointer or create a GitHub Release.
 
 ## Controls
 
