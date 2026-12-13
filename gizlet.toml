@@ -1,5 +1,6 @@
 id = "io.gizlet.idy.tidepost-rush"
 version = "1.0.0"
+hosted = "gizlet.io/idy/tidepost-rush"
 name = "Tidepost Rush"
 kind = "app"
 category = "game"
@@ -60,12 +61,12 @@ action = "Face a threat"
 actions = { zh-CN = "转向敌人" }
 
 [[controls]]
-button = "l1"
+button = "l"
 action = "Strafe left"
 actions = { zh-CN = "向左平移" }
 
 [[controls]]
-button = "r1"
+button = "r"
 action = "Strafe right"
 actions = { zh-CN = "向右平移" }
 
