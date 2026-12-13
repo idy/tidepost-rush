@@ -9,13 +9,21 @@ Use Rust 1.88 or newer, Cargo, CMake, Clang, pkg-config, Python 3.11+ and raylib
 - `./scripts/dev.sh run --release` plays the desktop version.
 - `./scripts/dev.sh build --release` builds a local executable.
 - `./scripts/dev.sh test` exercises the rules without a graphics device.
-- `./scripts/dev.sh web` builds the browser game and `./scripts/dev.sh test-web` checks the player.
+- `./scripts/dev.sh web` builds the browser game. Install Node.js, run `npm ci --prefix web` and `web/node_modules/.bin/playwright install chromium`, then use `./scripts/dev.sh test-web` to exercise both the standalone and sandboxed player.
 - `./scripts/dev.sh package aarch64-unknown-linux-gnu wasm32-unknown-emscripten` writes the two Store packages under `dist/`.
 
-`src/main.rs` owns the game loop. `gizlet.toml` defines the listing and packages. Use the local Gizlet hosted publishing workflow and verify the exact build before promotion. The GitHub repository is private source backup.
+`src/main.rs` owns the game loop. `src/game.rs` simulates the ten waves, checkpoints and the boss. `src/mesh.rs`, `src/cast.rs` and `src/port.rs` build static geometry. `src/draw.rs` runs the cel shading pass, then `src/ui.rs` draws the bilingual HUD at native resolution. `src/audio.rs` streams the score. `python3 tools/score.py` regenerates the audio using FFmpeg. The shipped audio is ready to play without those tools.
+
+`gizlet.toml` defines the listing and packages. Use the local Gizlet hosted publishing workflow and verify the exact build before promotion. The GitHub repository is private source backup.
 
 ## Controls
 
-Use the left stick to move and the right to aim. With the D-pad or WASD, move forward and back and turn left and right. L1/R1 (Q/E) strafe. A (Space/Enter/K) fires and confirms. B (Backspace/J) dashes or returns. X (I) triggers a tide pulse and Y (U) turns toward a threat. Start (P) pauses. Select (O) changes the language in menus.
+Use the left stick to move and the right to aim. With the D-pad or WASD, move forward and back and turn left and right. L1/R1 (Q/E) strafe. A (Space/Enter/K) fires and confirms. B (Backspace/J) dashes or returns. X (I) triggers a tide pulse and Y (U) turns toward a threat. R2 (C) and L2 (Z) also fire and pulse. Start (P) pauses. Select (O) changes the language in menus. Turn off shake and controller rumble together in the pause menu. The high score, language and settings persist in the profile.
+
+## Validation
+
+Set `TIDE_CAPTURE` to an output directory and run `./scripts/dev.sh run --release` on desktop for the scene captures and the controller replay in `src/replay.rs`. It runs through all three arenas and ends with the delivery score. Use `GIZLET_LANG=zh-CN` for Chinese. Vary `TIDE_SIZE` between `640x480`, `1024x768` and `1136x640`. Set `TIDE_LITE=1` to use the handheld 3D pixel budget.
+
+For the rotating camera benchmark, set `TIDE_BENCH=480` instead of `TIDE_CAPTURE`. The benchmark discards 60 warm-up frames per arena, runs without a frame cap, and reports total frame timings and 3D submission counts. Hidden desktop runs are for regression comparisons. Check physical buttons, audio, rumble, pacing and return to Launcher separately on a handheld.
 
 See [LICENSE](LICENSE) and [ASSETS.md](ASSETS.md).

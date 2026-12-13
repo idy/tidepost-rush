@@ -1,0 +1,236 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+body {
+  --ink: #123750;
+  --sea: #008aab;
+  --paper: #fff5d8;
+  color: var(--ink);
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='134' height='90'%3E%3Cpath d='M8 15q6 6 12 0 6 6 12 0m43 50q6 6 12 0 6 6 12 0' stroke='%23e2fffa' opacity='.25' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at top left, #4ad8cd, transparent 70%),
+    linear-gradient(155deg, #009fb3, #075b83);
+}
+.console {
+  width: 548px;
+  height: 680px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--scale, 1)) translateY(-3px);
+  border-radius: 37px 37px 64px 64px;
+  background: linear-gradient(125deg, #fffdf0, var(--paper) 70%, #ffe6b1);
+  box-shadow: inset 0 4px white, inset 0 -6px #ebcb98, 0 0 0 4px var(--ink),
+              0 7px 0 4px var(--sea), 0 10px 0 4px var(--ink), 0 26px 38px -8px #002f53a8;
+}
+header, #keys {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+}
+header { inset: 5px 27px auto; height: 38px; }
+header svg { width: 52px; }
+h1 {
+  margin: 0;
+  font: italic 1000 23px/1 "Arial Black", "Trebuchet MS", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -1.3px;
+  -webkit-text-stroke: .7px;
+}
+h1 span { color: #e35237; }
+header i {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  background: #2eddaf;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 2px #b6fff4, 0 0 5px #2eddaf;
+}
+header::after {
+  content: "";
+  height: 14px;
+  width: 44px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(115deg, #ed684d 0 7px, transparent 7px 12px, var(--sea) 12px 19px, transparent 19px 24px);
+}
+.display {
+  position: absolute;
+  width: 512px;
+  height: 288px;
+  left: 18px;
+  top: 58px;
+  background: var(--ink);
+  box-shadow: 0 0 0 8px var(--ink), 0 0 0 11px var(--sea), 0 3px 0 11px #bed9cc;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+#status {
+  position: absolute;
+  inset: 0;
+  align-content: center;
+  padding: 1em;
+  text-align: center;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 20px;
+}
+button {
+  --fill: #195775;
+  appearance: none;
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: none;
+  font: 900 19px "Trebuchet MS", sans-serif;
+  text-transform: uppercase;
+  color: white;
+  background: var(--fill);
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: inset 0 4px #fff5, inset 0 -4px #0001, 0 4px var(--ink), 0 8px #7547162e;
+}
+button:focus-visible { outline: 4px solid #00abcc; outline-offset: 4px; }
+button:hover { filter: brightness(1.08); }
+button:active, button.pressed {
+  transform: translateY(4px);
+  box-shadow: inset 0 3px 4px #17374a38, 0 1px var(--ink);
+}
+#keys {
+  width: 108px;
+  height: 34px;
+  left: calc(50% - 54px);
+  top: 382px;
+  justify-content: center;
+  gap: 6px;
+  border-width: 2px;
+  font-size: 14px;
+  letter-spacing: .6px;
+  color: var(--ink);
+  --fill: #ffdf81;
+  box-shadow: 0 2px var(--ink), inset 0 3px #ffedb2;
+}
+#keys svg { width: 24px; }
+#keys[aria-pressed="true"] { --fill: #78e4d3; box-shadow: inset 0 2px #58bdb8; }
+.grip {
+  position: absolute;
+  top: 377px;
+  width: 200px;
+  height: 268px;
+}
+.port { left: 12px; }
+.starboard { right: 12px; }
+.bumper {
+  left: 37px;
+  width: 126px;
+  height: 38px;
+  --fill: var(--sea);
+}
+.pad {
+  position: absolute;
+  left: 12px;
+  top: 55px;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: #ffe6b7;
+  box-shadow: inset 0 4px 6px #98664236, 0 3px #fff9e7;
+}
+.pad button { width: 60px; height: 60px; font-size: 20px; }
+.pad button:nth-child(1) { left: 58px; top: -2px; }
+.pad button:nth-child(2) { left: -2px; top: 56px; }
+.pad button:nth-child(3) { right: -2px; top: 56px; }
+.pad button:nth-child(4) { left: 58px; bottom: 2px; }
+.port .pad button { border-radius: 16px; }
+.port .pad::after {
+  content: "";
+  position: absolute;
+  inset: 53px;
+  background: radial-gradient(circle, #11354c 29%, #367591 32%, #195775 36%);
+  clip-path: polygon(11% 0,89% 0,89% 10%,100% 10%,100% 88%,89% 88%,89% 100%,11% 100%,11% 88%,0 88%,0 10%,11% 10%);
+  pointer-events: none;
+}
+.starboard .pad button {
+  font-size: 27px;
+  color: var(--ink);
+  font-weight: 1000;
+  -webkit-text-stroke: .5px;
+}
+[data-button="a"] { --fill: #ff795e; }
+[data-button="b"] { --fill: #ffce49; }
+[data-button="x"] { --fill: #6fe1c4; }
+[data-button="y"] { --fill: #9fddf7; }
+.system {
+  width: 99px;
+  bottom: 0;
+  height: 35px;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+}
+.port .system { right: -42px; }
+.starboard .system { left: -42px; }
+.pip {
+  position: absolute;
+  width: 140px;
+  left: calc(50% - 70px);
+  top: 447px;
+  transform: rotate(-8deg);
+}
+.vents, .vents::after {
+  position: absolute;
+  width: 60px;
+  height: 20px;
+  background: radial-gradient(var(--ink) 2.4px, transparent 2.7px) 0 0 / 10px 10px;
+}
+.vents { left: 43px; bottom: 38px; }
+.vents::after { content: ""; left: 398px; }
+kbd {
+  display: none;
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: var(--fill);
+  font: 800 14px/1 monospace;
+  letter-spacing: 0;
+  -webkit-text-stroke: 0;
+  pointer-events: none;
+}
+.keycaps kbd:not(:empty) { display: grid; place-items: center; }
+@media (min-aspect-ratio: 6/5) {
+  .console { width: 1064px; height: 490px; border-radius: 72px; }
+  header { inset-inline: 210px; }
+  .display { width: 640px; height: 360px; left: 212px; }
+  .grip { top: 66px; height: 338px; }
+  .port { left: 1px; }
+  .starboard { right: 1px; }
+  .pad { top: 84px; }
+  .grip .system { left: 51px; }
+  #keys { top: 438px; }
+  .vents { left: 72px; bottom: 33px; }
+  .vents::after { left: 856px; }
+  .pip { display: none; }
+}
+.hosted .console > :not(.display), .hosted #keys { display: none; }
+.hosted .console, .hosted .display {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  transform: none;
+  box-shadow: none;
+  border-radius: 0;
+}

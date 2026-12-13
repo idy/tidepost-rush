@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+flags=(-target aarch64-linux-gnu.2.36 "-Wl,--allow-shlib-undefined")
+for flag in "$@"; do
+    case "$flag" in
+        --target=*|-Wl,-O1|-Wl,--fix-cortex-a53-843419) continue ;;
+        -lgcc_s) flag=-lunwind ;;
+    esac
+    flags+=("$flag")
+done
+exec zig cc "${flags[@]}"
