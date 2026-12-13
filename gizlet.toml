@@ -1,0 +1,80 @@
+id = "io.gizlet.idy.tidepost-rush"
+version = "1.0.0"
+name = "Tidepost Rush"
+kind = "app"
+category = "game"
+platform = "native"
+subcategories = ["shooter", "action", "arcade"]
+runtime = 1
+license = "Proprietary"
+web_play = true
+description = "Ride the tide with Pip the courier otter in a 3D arcade FPS. Dash past robo-crabs, send volleys back with a wave and reclaim the stolen mail from the Crown Squid."
+color = "#008AAB"
+icon = "store/icon.png"
+cover = "store/cover.png"
+screenshots = ["store/quay.png", "store/sunset.png", "store/reef.png", "store/pip.png"]
+
+[about]
+en = "store/about.en.md"
+zh-CN = "store/about.zh-CN.md"
+
+[names]
+zh-CN = "潮汐快递"
+
+[descriptions]
+zh-CN = "和海獭邮差皮普一起，在三座海港展开第一人称射击冒险！踏浪冲刺，弹回机械蟹的弹幕，向巨型王冠乌贼夺回被抢走的信件。"
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/tidepost-rush"
+
+[[packages]]
+target = "wasm32-unknown-emscripten"
+tier = "full"
+entry = "index.html"
+
+[[controls]]
+button = "dpad"
+action = "Move forward, back, turn or choose"
+actions = { zh-CN = "前进、后退、转向或选择" }
+
+[[controls]]
+button = "a"
+action = "Fire or confirm"
+actions = { zh-CN = "射击或确认" }
+
+[[controls]]
+button = "b"
+action = "Dash or go back"
+actions = { zh-CN = "冲刺或返回" }
+
+[[controls]]
+button = "x"
+action = "Tide pulse"
+actions = { zh-CN = "潮汐反弹" }
+
+[[controls]]
+button = "y"
+action = "Face a threat"
+actions = { zh-CN = "转向敌人" }
+
+[[controls]]
+button = "l1"
+action = "Strafe left"
+actions = { zh-CN = "向左平移" }
+
+[[controls]]
+button = "r1"
+action = "Strafe right"
+actions = { zh-CN = "向右平移" }
+
+[[controls]]
+button = "start"
+action = "Pause or resume"
+actions = { zh-CN = "暂停或继续" }
+
+[[controls]]
+button = "select"
+action = "Change language in menus"
+actions = { zh-CN = "在菜单切换语言" }
